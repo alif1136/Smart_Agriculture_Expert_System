@@ -355,7 +355,7 @@ hr {border-color:var(--agri-border) !important;}
 </style>
 <div class="hero">
  <div class="eyebrow">BANGLADESH • DATA-DRIVEN FARMING</div>
- <h1>🌿 AgriNova — Smart Agriculture</h1>
+ <h1>🌿 Ai Agricalture Assistant — Smart Agriculture</h1>
  <p>Rule-based expert advice, soil intelligence and weather-aware farming support.</p>
 </div>
 """, unsafe_allow_html=True)
@@ -387,7 +387,7 @@ soil_score,soil_status=soil_health(ph,n_value,p_value,k_value,moisture)
 pages=["Overview","Expert Consultation","Soil Health","Crop Recommendation","Weather","Disease Detection","Analytics","Rule Explorer","Bangla Assistant","Bangladesh Map","Knowledge Base"]
 page=st.sidebar.radio("NAVIGATION",pages,label_visibility="collapsed")
 st.sidebar.markdown("---")
-st.sidebar.caption("AgriNova • Academic prototype • Verify advice locally")
+st.sidebar.caption("Ai Agriculture Assistant • Academic prototype • Verify advice locally")
 
 # ---------------------------- OVERVIEW ----------------------------
 if page=="Overview":
