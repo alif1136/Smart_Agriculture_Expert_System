@@ -12,9 +12,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 from PIL import Image
 
-# Consistent dark styling for Plotly Express figures.
-px.defaults.template = "plotly_dark"
-
 # PDF
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -105,42 +102,42 @@ FIELD=("Planting","Irrigation"); RICE=("Aman Rice","Boro Rice")
 VEG=("Potato","Tomato","Brinjal")
 R=Rule
 RULES=[
- R("F01","Derivation","Facts","soil pH < 5.5","soil is acidic",when(ph=lambda p:p<5.5),100,{"acidic":True}),
- R("F02","Derivation","Facts","moisture < 30%","soil is dry",when(moisture=lambda m:m<30),100,{"dry":True}),
- R("F03","Derivation","Facts","heavy rain AND soil is Clay","waterlogging risk",when(rain=True,soil="Clay"),100,{"waterlog":True}),
- R("E01","Exception","Fertilizer","heavy rain AND event is Planting/Irrigation","Postpone Urea until the rain has passed",when(rain=True,event=FIELD),90,{"urea_factor":0},("D01","E02")),
- R("E02","Exception","Fertilizer","nitrogen High AND event is Planting/Irrigation","Reduce this Urea split by 50%",when(nitrogen="High",event=FIELD),80,{"urea_factor":.5},("D01",)),
- R("E03","Exception","Irrigation","heavy rain AND event is Planting/Irrigation","Do not irrigate; clear drainage channels",when(rain=True,event=FIELD),90,{},("D03","I01","I02","I03","I04")),
- R("D01","Default","Fertilizer","Planting OR Irrigation at Vegetative stage","Apply one standard Urea split (1/3 of season total)",when(urea_due=True),50,{"urea_factor":1}),
- R("D02","Default","Fertilizer","event is Planting","Apply basal TSP, MoP and Gypsum during land preparation",when(event="Planting"),50,{"basal":True}),
- R("D03","Default","Irrigation","event is Planting/Irrigation","Give light irrigation only as needed",when(event=FIELD),10),
- R("S01","Standard","Fertilizer","acidic soil AND Planting","Consider dolomite lime after soil-test confirmation",when(acidic=True,event="Planting"),40),
- R("I01","Standard","Irrigation","rice AND Irrigation","Use Alternate Wetting and Drying; protect flowering stage",when(crop=RICE,event="Irrigation"),40,{},("D03",)),
- R("I02","Standard","Irrigation","Wheat AND Irrigation","Irrigate at crown root initiation, booting and grain filling",when(crop="Wheat",event="Irrigation"),40,{},("D03",)),
- R("I03","Standard","Irrigation","vegetable AND Irrigation","Use light furrow irrigation; avoid wetting plant base",when(crop=VEG,event="Irrigation"),40,{},("D03",)),
- R("I04","Standard","Irrigation","dry soil AND field event","Soil is dry: assess and irrigate promptly",when(dry=True,event=FIELD),45),
- R("I05","Standard","Irrigation","waterlogging risk","Open field drains before heavy rain",when(waterlog=True),45),
- R("H01","Standard","Irrigation","Harvesting","Stop irrigation and allow field to dry appropriately",when(event="Harvesting"),40),
- R("H02","Standard","Crop","Harvesting AND heavy rain","Harvest mature crop promptly and store dry",when(event="Harvesting",rain=True),40),
- R("S02","Standard","Fertilizer","Sandy soil AND Planting","Split MoP application to reduce nutrient loss",when(soil="Sandy",event="Planting"),40,{"mop_factor":.5}),
- R("S03","Standard","Fertilizer","alkaline soil AND Planting","Add organic matter and test for micronutrient deficiency",when(ph=lambda p:p>7.5,event="Planting"),40),
- R("C01","Standard","Crop","Kharif, medium/high water, suitable soil","Suitable: Aman Rice",when(season="Kharif",water=("Medium","High"),soil=("Clay","Loamy","Alluvial")),30),
- R("C02","Standard","Crop","Rabi, high water, suitable soil","Suitable: Boro Rice",when(season="Rabi",water="High",soil=("Clay","Loamy","Alluvial")),30),
- R("C03","Standard","Crop","Rabi, low/medium water, Loamy/Alluvial","Suitable: Wheat",when(season="Rabi",water=("Low","Medium"),soil=("Loamy","Alluvial")),30),
- R("C04","Standard","Crop","Rabi, medium/high water, suitable soil","Suitable: Potato; also Tomato on Loamy/Alluvial",when(season="Rabi",water=("Medium","High"),soil=("Loamy","Sandy","Alluvial")),30),
- R("C05","Standard","Crop","Kharif, low/medium water, suitable soil","Suitable: Brinjal on raised, well-drained beds",when(season="Kharif",water=("Low","Medium"),soil=("Loamy","Sandy","Alluvial")),30)
+    R("F01","Derivation","Facts","soil pH < 5.5","soil is acidic",when(ph=lambda p:p<5.5),100,{"acidic":True}),
+    R("F02","Derivation","Facts","moisture < 30%","soil is dry",when(moisture=lambda m:m<30),100,{"dry":True}),
+    R("F03","Derivation","Facts","heavy rain AND soil is Clay","waterlogging risk",when(rain=True,soil="Clay"),100,{"waterlog":True}),
+    R("E01","Exception","Fertilizer","heavy rain AND event is Planting/Irrigation","Postpone Urea until the rain has passed",when(rain=True,event=FIELD),90,{"urea_factor":0},("D01","E02")),
+    R("E02","Exception","Fertilizer","nitrogen High AND event is Planting/Irrigation","Reduce this Urea split by 50%",when(nitrogen="High",event=FIELD),80,{"urea_factor":.5},("D01",)),
+    R("E03","Exception","Irrigation","heavy rain AND event is Planting/Irrigation","Do not irrigate; clear drainage channels",when(rain=True,event=FIELD),90,{},("D03","I01","I02","I03","I04")),
+    R("D01","Default","Fertilizer","Planting OR Irrigation at Vegetative stage","Apply one standard Urea split (1/3 of season total)",when(urea_due=True),50,{"urea_factor":1}),
+    R("D02","Default","Fertilizer","event is Planting","Apply basal TSP, MoP and Gypsum during land preparation",when(event="Planting"),50,{"basal":True}),
+    R("D03","Default","Irrigation","event is Planting/Irrigation","Give light irrigation only as needed",when(event=FIELD),10),
+    R("S01","Standard","Fertilizer","acidic soil AND Planting","Consider dolomite lime after soil-test confirmation",when(acidic=True,event="Planting"),40),
+    R("I01","Standard","Irrigation","rice AND Irrigation","Use Alternate Wetting and Drying; protect flowering stage",when(crop=RICE,event="Irrigation"),40,{},("D03",)),
+    R("I02","Standard","Irrigation","Wheat AND Irrigation","Irrigate at crown root initiation, booting and grain filling",when(crop="Wheat",event="Irrigation"),40,{},("D03",)),
+    R("I03","Standard","Irrigation","vegetable AND Irrigation","Use light furrow irrigation; avoid wetting plant base",when(crop=VEG,event="Irrigation"),40,{},("D03",)),
+    R("I04","Standard","Irrigation","dry soil AND field event","Soil is dry: assess and irrigate promptly",when(dry=True,event=FIELD),45),
+    R("I05","Standard","Irrigation","waterlogging risk","Open field drains before heavy rain",when(waterlog=True),45),
+    R("H01","Standard","Irrigation","Harvesting","Stop irrigation and allow field to dry appropriately",when(event="Harvesting"),40),
+    R("H02","Standard","Crop","Harvesting AND heavy rain","Harvest mature crop promptly and store dry",when(event="Harvesting",rain=True),40),
+    R("S02","Standard","Fertilizer","Sandy soil AND Planting","Split MoP application to reduce nutrient loss",when(soil="Sandy",event="Planting"),40,{"mop_factor":.5}),
+    R("S03","Standard","Fertilizer","alkaline soil AND Planting","Add organic matter and test for micronutrient deficiency",when(ph=lambda p:p>7.5,event="Planting"),40),
+    R("C01","Standard","Crop","Kharif, medium/high water, suitable soil","Suitable: Aman Rice",when(season="Kharif",water=("Medium","High"),soil=("Clay","Loamy","Alluvial")),30),
+    R("C02","Standard","Crop","Rabi, high water, suitable soil","Suitable: Boro Rice",when(season="Rabi",water="High",soil=("Clay","Loamy","Alluvial")),30),
+    R("C03","Standard","Crop","Rabi, low/medium water, Loamy/Alluvial","Suitable: Wheat",when(season="Rabi",water=("Low","Medium"),soil=("Loamy","Alluvial")),30),
+    R("C04","Standard","Crop","Rabi, medium/high water, suitable soil","Suitable: Potato; also Tomato on Loamy/Alluvial",when(season="Rabi",water=("Medium","High"),soil=("Loamy","Sandy","Alluvial")),30),
+    R("C05","Standard","Crop","Kharif, low/medium water, suitable soil","Suitable: Brinjal on raised, well-drained beds",when(season="Kharif",water=("Low","Medium"),soil=("Loamy","Sandy","Alluvial")),30)
 ]
 DISEASES=[
- ("P01",RICE,"Rice blast",("Diamond-shaped leaf spots","Neck rot"),"Stop excess nitrogen and seek local extension advice on approved control."),
- ("P02",RICE,"Bacterial leaf blight",("Yellow drying leaf margins","Wilting seedlings"),"Improve drainage and seek extension advice; avoid unnecessary nitrogen."),
- ("P03",("Wheat",),"Wheat blast",("Bleached spikes","Shrivelled grain"),"Contact an extension officer promptly."),
- ("P04",("Potato","Tomato"),"Late blight",("Water-soaked dark patches","White mould under leaves"),"Isolate affected plant material and consult an extension officer."),
- ("P05",("Tomato",),"Tomato leaf curl virus",("Curled leaves","Stunted growth"),"Remove infected plants safely and seek advice on vector management."),
- ("P06",("Brinjal",),"Shoot and fruit borer",("Wilted shoot tips","Holes in fruit"),"Remove damaged parts and seek integrated pest-management advice."),
- ("P07",RICE,"Sheath blight",("Oval lesions on leaf sheath","Lesions spreading upward"),"Avoid dense planting and excess nitrogen; seek approved treatment."),
- ("P08",("Wheat",),"Wheat leaf rust",("Orange-brown powdery pustules","Early leaf drying"),"Seek local advice on resistant varieties and approved management."),
- ("P09",("Potato","Tomato"),"Early blight",("Brown concentric ring spots","Lower leaves yellowing"),"Remove affected leaves and seek extension advice."),
- ("P10",("Tomato","Brinjal"),"Bacterial wilt",("Sudden wilting while green","Milky ooze from cut stem"),"Remove affected plants and discuss crop rotation with an extension officer.")
+    ("P01",RICE,"Rice blast",("Diamond-shaped leaf spots","Neck rot"),"Stop excess nitrogen and seek local extension advice on approved control."),
+    ("P02",RICE,"Bacterial leaf blight",("Yellow drying leaf margins","Wilting seedlings"),"Improve drainage and seek extension advice; avoid unnecessary nitrogen."),
+    ("P03",("Wheat",),"Wheat blast",("Bleached spikes","Shrivelled grain"),"Contact an extension officer promptly."),
+    ("P04",("Potato","Tomato"),"Late blight",("Water-soaked dark patches","White mould under leaves"),"Isolate affected plant material and consult an extension officer."),
+    ("P05",("Tomato",),"Tomato leaf curl virus",("Curled leaves","Stunted growth"),"Remove infected plants safely and seek advice on vector management."),
+    ("P06",("Brinjal",),"Shoot and fruit borer",("Wilted shoot tips","Holes in fruit"),"Remove damaged parts and seek integrated pest-management advice."),
+    ("P07",RICE,"Sheath blight",("Oval lesions on leaf sheath","Lesions spreading upward"),"Avoid dense planting and excess nitrogen; seek approved treatment."),
+    ("P08",("Wheat",),"Wheat leaf rust",("Orange-brown powdery pustules","Early leaf drying"),"Seek local advice on resistant varieties and approved management."),
+    ("P09",("Potato","Tomato"),"Early blight",("Brown concentric ring spots","Lower leaves yellowing"),"Remove affected leaves and seek extension advice."),
+    ("P10",("Tomato","Brinjal"),"Bacterial wilt",("Sudden wilting while green","Milky ooze from cut stem"),"Remove affected plants and discuss crop rotation with an extension officer.")
 ]
 for pid,crops,disease,signs,remedy in DISEASES:
     RULES.append(R(pid,"Disease","Disease",f"crop in {crops}; symptoms match",f"{disease}. {remedy}",
@@ -148,33 +145,33 @@ for pid,crops,disease,signs,remedy in DISEASES:
 
 def consult(farmer,land,crop,season,event):
     facts=dict(crop=crop.name,stage=crop.growth_stage,symptoms=crop.symptoms,soil=land.soil_type,
-        moisture=land.moisture,ph=land.ph_level,rain=land.is_heavy_rain_forecasted,nitrogen=land.nitrogen,
-        water=land.water,season=season,event=event,
-        urea_due=(event=="Planting" or (event=="Irrigation" and crop.growth_stage=="Vegetative")))
+               moisture=land.moisture,ph=land.ph_level,rain=land.is_heavy_rain_forecasted,nitrogen=land.nitrogen,
+               water=land.water,season=season,event=event,
+               urea_due=(event=="Planting" or (event=="Irrigation" and crop.growth_stage=="Vegetative")))
     return forward_chain(RULES,facts)
 
 # ---------------------------- NEW MODULES ----------------------------
 DISTRICT_COORDS={
-"Dhaka":(23.8103,90.4125),"Gazipur":(24.0023,90.4264),"Narayanganj":(23.6238,90.5000),
-"Savar":(23.8583,90.2667),"Bogura":(24.8465,89.3770),"Rajshahi":(24.3745,88.6042),
-"Rangpur":(25.7439,89.2752),"Dinajpur":(25.6279,88.6332),"Khulna":(22.8456,89.5403),
-"Jessore":(23.1667,89.2167),"Barishal":(22.7010,90.3535),"Patuakhali":(22.3596,90.3299),
-"Chattogram":(22.3569,91.7832),"Cox's Bazar":(21.4272,92.0058),"Cumilla":(23.4607,91.1809),
-"Noakhali":(22.8696,91.0995),"Sylhet":(24.8949,91.8687),"Moulvibazar":(24.4829,91.7774),
-"Sunamganj":(25.0658,91.3950),"Mymensingh":(24.7471,90.4203),"Jamalpur":(24.9375,89.9378),
-"Faridpur":(23.6071,89.8429),"Kushtia":(23.9013,89.1205),"Pabna":(24.0064,89.2372),
-"Natore":(24.4206,89.0000),"Naogaon":(24.7936,88.9318),"Chapainawabganj":(24.5965,88.2775),
-"Feni":(23.0159,91.3976),"Lakshmipur":(22.9447,90.8282),"Chandpur":(23.2333,90.6667),
-"Bhola":(22.6859,90.6482),"Jhalokati":(22.6406,90.1987),"Pirojpur":(22.5841,89.9720),
-"Barguna":(22.1592,90.1266),"Satkhira":(22.7185,89.0705),"Bagerhat":(22.6516,89.7859),
-"Jhenaidah":(23.5448,89.1539),"Magura":(23.4873,89.4190),"Narail":(23.1725,89.5127),
-"Meherpur":(23.7622,88.6318),"Chuadanga":(23.6402,88.8418),"Sirajganj":(24.4534,89.7007),
-"Joypurhat":(25.0968,89.0227),"Gaibandha":(25.3288,89.5281),"Kurigram":(25.8054,89.6362),
-"Lalmonirhat":(25.9167,89.4500),"Thakurgaon":(26.0337,88.4617),"Panchagarh":(26.3411,88.5542),
-"Netrokona":(24.8700,90.7278),"Kishoreganj":(24.4260,90.9821),"Tangail":(24.2513,89.9167),
-"Manikganj":(23.8617,90.0003),"Munshiganj":(23.5422,90.5305),"Madaripur":(23.1641,90.1897),
-"Shariatpur":(23.2423,90.4348),"Gopalganj":(23.0051,89.8266),"Rangamati":(22.7324,92.2985),
-"Khagrachhari":(23.1193,91.9847),"Bandarban":(22.1953,92.2184)
+    "Dhaka":(23.8103,90.4125),"Gazipur":(24.0023,90.4264),"Narayanganj":(23.6238,90.5000),
+    "Savar":(23.8583,90.2667),"Bogura":(24.8465,89.3770),"Rajshahi":(24.3745,88.6042),
+    "Rangpur":(25.7439,89.2752),"Dinajpur":(25.6279,88.6332),"Khulna":(22.8456,89.5403),
+    "Jessore":(23.1667,89.2167),"Barishal":(22.7010,90.3535),"Patuakhali":(22.3596,90.3299),
+    "Chattogram":(22.3569,91.7832),"Cox's Bazar":(21.4272,92.0058),"Cumilla":(23.4607,91.1809),
+    "Noakhali":(22.8696,91.0995),"Sylhet":(24.8949,91.8687),"Moulvibazar":(24.4829,91.7774),
+    "Sunamganj":(25.0658,91.3950),"Mymensingh":(24.7471,90.4203),"Jamalpur":(24.9375,89.9378),
+    "Faridpur":(23.6071,89.8429),"Kushtia":(23.9013,89.1205),"Pabna":(24.0064,89.2372),
+    "Natore":(24.4206,89.0000),"Naogaon":(24.7936,88.9318),"Chapainawabganj":(24.5965,88.2775),
+    "Feni":(23.0159,91.3976),"Lakshmipur":(22.9447,90.8282),"Chandpur":(23.2333,90.6667),
+    "Bhola":(22.6859,90.6482),"Jhalokati":(22.6406,90.1987),"Pirojpur":(22.5841,89.9720),
+    "Barguna":(22.1592,90.1266),"Satkhira":(22.7185,89.0705),"Bagerhat":(22.6516,89.7859),
+    "Jhenaidah":(23.5448,89.1539),"Magura":(23.4873,89.4190),"Narail":(23.1725,89.5127),
+    "Meherpur":(23.7622,88.6318),"Chuadanga":(23.6402,88.8418),"Sirajganj":(24.4534,89.7007),
+    "Joypurhat":(25.0968,89.0227),"Gaibandha":(25.3288,89.5281),"Kurigram":(25.8054,89.6362),
+    "Lalmonirhat":(25.9167,89.4500),"Thakurgaon":(26.0337,88.4617),"Panchagarh":(26.3411,88.5542),
+    "Netrokona":(24.8700,90.7278),"Kishoreganj":(24.4260,90.9821),"Tangail":(24.2513,89.9167),
+    "Manikganj":(23.8617,90.0003),"Munshiganj":(23.5422,90.5305),"Madaripur":(23.1641,90.1897),
+    "Shariatpur":(23.2423,90.4348),"Gopalganj":(23.0051,89.8266),"Rangamati":(22.7324,92.2985),
+    "Khagrachhari":(23.1193,91.9847),"Bandarban":(22.1953,92.2184)
 }
 def soil_health(ph,n,p,k,moisture):
     score=100
@@ -215,19 +212,90 @@ def get_weather(district):
     response.raise_for_status()
     return response.json()
 
-def bangla_answer(question):
-    q=question.lower()
-    knowledge=[
-      (["ধান","আমন","বোরো","rice"],"ধানের জাত ও পরিচর্যা মৌসুম, জমির পানি, মাটির ধরন এবং স্থানীয় কৃষি পরামর্শের ওপর নির্ভর করে। জমিতে অতিরিক্ত ইউরিয়া প্রয়োগ করবেন না; মাটি পরীক্ষা অনুযায়ী সার দিন।"),
-      (["সার","ইউরিয়া","fertilizer"],"সারের সঠিক মাত্রা মাটির পরীক্ষার ফল, ফসল ও বৃদ্ধির পর্যায়ের ওপর নির্ভর করে। ইউরিয়া ভাগ করে প্রয়োগ করুন এবং ভারী বৃষ্টির আগে সার প্রয়োগ এড়িয়ে চলুন।"),
-      (["পানি","সেচ","irrigation"],"সেচ দেওয়ার আগে জমির আর্দ্রতা ও আবহাওয়ার পূর্বাভাস দেখুন। ভারী বৃষ্টির সম্ভাবনা থাকলে অপ্রয়োজনীয় সেচ দেবেন না এবং পানি নিষ্কাশনের ব্যবস্থা রাখুন।"),
-      (["মাটি","ph","অম্ল","ক্ষার"],"মাটির pH, জৈব পদার্থ এবং N-P-K পরীক্ষার মাধ্যমে মাটির স্বাস্থ্য বোঝা যায়। pH ৫.৫-এর নিচে হলে অম্লীয় এবং ৭.৫-এর ওপরে হলে ক্ষারীয় হিসেবে এই অ্যাপ শ্রেণিবদ্ধ করে।"),
-      (["রোগ","পাতা","দাগ","পোকা"],"পাতার দাগ বা পোকা দেখে একা নিশ্চিত রোগ নির্ণয় করা যায় না। আক্রান্ত গাছের ছবি ও লক্ষণ সংরক্ষণ করুন এবং উপজেলা কৃষি অফিস/কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।"),
-      (["আবহাওয়া","বৃষ্টি","weather"],"Weather পেজে আপনার জেলা নির্বাচন করে বর্তমান আবহাওয়া ও পাঁচ দিনের বৃষ্টির পূর্বাভাস দেখুন। বৃষ্টির আগে সার বা সেচের সিদ্ধান্ত সতর্কভাবে নিন।")
+# ---------------------------- MULTILINGUAL ASSISTANT ----------------------------
+def detect_language(text: str) -> str:
+    """Detect whether the input is Bangla script, Romanized Bangla, or English."""
+    if any('\u0980' <= ch <= '\u09FF' for ch in text):
+        return "bn"
+    romanized_markers = [
+        "koto", "kivabe", "kokhon", "ki", "keno", "dhan", "dhane", "sar", "shor",
+        "urea", "pani", "sech", "mati", "rog", "pata", "poka", "brishti", "abohawa",
+        "fosol", "alo", "begun", "gom", "boror", "amon", "khabar", "korbo", "dibo",
+        "debo", "ache", "hobe", "lagbe"
     ]
-    for keys,answer in knowledge:
-        if any(k in q for k in keys): return answer
-    return "আপনার প্রশ্নটি আরও নির্দিষ্ট করে লিখুন—যেমন মাটির pH, ধান, সার, সেচ, রোগ বা আবহাওয়া। নির্ভুল সিদ্ধান্তের জন্য স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+    words = text.lower().split()
+    if any(w in romanized_markers for w in words):
+        return "bn_roman"
+    return "en"
+
+def bangla_answer(question: str) -> str:
+    q = question.strip().lower()
+    if not q:
+        return "দয়া করে একটি প্রশ্ন লিখুন। / Please enter a question. / Doya kore ekti proshno likhun."
+
+    lang = detect_language(q)
+
+    # (keywords_list, bn_answer, en_answer, roman_answer)
+    knowledge = [
+        (
+            ["ধান", "আমন", "বোরো", "rice", "paddy", "dhan", "dhane", "amon", "boro"],
+            "ধানের জাত ও পরিচর্যা মৌসুম, জমির পানি এবং মাটির ধরনের ওপর নির্ভর করে। জমিতে অতিরিক্ত ইউরিয়া প্রয়োগ করবেন না; মাটি পরীক্ষা অনুযায়ী সার দিন।",
+            "Rice variety and care depend on the season, water availability, and soil type. Avoid applying excess Urea; follow soil-test recommendations.",
+            "Dhaner jat o porichorja moushum, jomir pani ebong matir dhoroner opor nirbhor kore. Otirikto Urea proyog korben na; mati porikkha onujayi sar din."
+        ),
+        (
+            ["সার", "ইউরিয়া", "টিএসপি", "এমওপি", "fertilizer", "urea", "tsp", "mop", "gypsum", "sar", "shor"],
+            "সারের সঠিক মাত্রা মাটির পরীক্ষার ফল, ফসল ও বৃদ্ধির পর্যায়ের ওপর নির্ভর করে। ইউরিয়া ভাগ করে প্রয়োগ করুন এবং ভারী বৃষ্টির আগে সার দেওয়া এড়িয়ে চলুন।",
+            "Correct fertilizer doses depend on soil-test results, crop type, and growth stage. Split Urea applications and avoid applying fertilizer right before heavy rain.",
+            "Sarer shothik matra matir porikkhar fol, fosol o briddhir porjayer opor nirbhor kore. Urea bhag kore din ebong bhari brishtir age sar deben na."
+        ),
+        (
+            ["পানি", "সেচ", "নিষ্কাশন", "irrigation", "water", "drainage", "pani", "sech", "niskashon"],
+            "সেচ দেওয়ার আগে জমির আর্দ্রতা ও আবহাওয়ার পূর্বাভাস দেখুন। ভারী বৃষ্টির সম্ভাবনা থাকলে অপ্রয়োজনীয় সেচ দেবেন না এবং পানি নিষ্কাশনের ব্যবস্থা রাখুন।",
+            "Check soil moisture and the weather forecast before irrigating. Avoid unnecessary irrigation if heavy rain is expected, and keep drainage channels clear.",
+            "Sech dewar age jomir ardrota o abohawar purbabhas dekhun. Bhari brishtir sombhobona thakle oprojonio sech deben na ebong pani niskashoner byabostha rakhun."
+        ),
+        (
+            ["মাটি", "ph", "অম্ল", "ক্ষার", "soil", "acidic", "alkaline", "mati", "omlo", "khar"],
+            "মাটির pH, জৈব পদার্থ এবং N-P-K পরীক্ষার মাধ্যমে মাটির স্বাস্থ্য বোঝা যায়। pH ৫.৫-এর নিচে হলে অম্লীয় এবং ৭.৫-এর ওপরে হলে ক্ষারীয় হিসেবে ধরা হয়।",
+            "Soil health is assessed using pH, organic matter, and N-P-K testing. In this app, pH below 5.5 is acidic and above 7.5 is alkaline.",
+            "Matir pH, joibo podartho ebong N-P-K porikkhar madhyome matir shasthyo bojha jay. pH 5.5-er niche hole omliyo ebong 7.5-er opore hole khariyo dhora hoy."
+        ),
+        (
+            ["রোগ", "পাতা", "দাগ", "পোকা", "ব্লাইট", "disease", "leaf", "spot", "pest", "blight", "blast", "rog", "pata", "dag", "poka"],
+            "পাতার দাগ বা পোকা দেখে একা নিশ্চিত রোগ নির্ণয় করা যায় না। আক্রান্ত গাছের ছবি রাখুন এবং উপজেলা কৃষি অফিস/কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।",
+            "Leaf spots or pests alone cannot confirm a diagnosis. Save clear photos of affected plants and consult your local Upazila Agriculture Office or extension officer.",
+            "Patar dag ba poka dekhe nishchit rog nirnoy kora jay na. Akranto gacher chobi rakhun ebong upojela krishi office/krishi kormokortar poramorsho nin."
+        ),
+        (
+            ["আবহাওয়া", "বৃষ্টি", "তাপমাত্রা", "weather", "rain", "forecast", "temperature", "abohawa", "brishti", "tapmatra"],
+            "Weather পেজে আপনার জেলা নির্বাচন করে বর্তমান আবহাওয়া ও পাঁচ দিনের বৃষ্টির পূর্বাভাস দেখুন। বৃষ্টির আগে সার বা সেচের সিদ্ধান্ত সতর্কভাবে নিন।",
+            "Select your district on the Weather page to view current conditions and the 5-day rain forecast. Plan irrigation and fertilizer carefully before rain.",
+            "Weather page-e apnar jela nirbachon kore bortoman abohawa o 5 diner brishtir purbabhas dekhun. Brishtir age sar ba secher siddhanto sothikbhabe nin."
+        ),
+        (
+            ["আলু", "টমেটো", "বেগুন", "গম", "potato", "tomato", "brinjal", "wheat", "alu", "begun", "gom"],
+            "ফসল অনুযায়ী সঠিক মাটি, মৌসুম ও পানির চাহিদা জানতে Crop Recommendation এবং Expert Consultation পেজ ব্যবহার করুন।",
+            "Use the Crop Recommendation and Expert Consultation pages to check suitable soil, season, water needs, and fertilizer guidelines for Potato, Tomato, Brinjal, or Wheat.",
+            "Fosol onujayi shothik mati, moushum o panir chahida jante Crop Recommendation ebong Expert Consultation page byabohar korun."
+        ),
+    ]
+
+    for keys, ans_bn, ans_en, ans_roman in knowledge:
+        if any(k in q for k in keys):
+            if lang == "bn":
+                return ans_bn
+            elif lang == "bn_roman":
+                return ans_roman
+            else:
+                return ans_en
+
+    if lang == "bn":
+        return "দুঃখিত, আমি আপনার প্রশ্নটি পুরোপুরি বুঝতে পারিনি। অনুগ্রহ করে মাটির pH, ধান, সার, সেচ, রোগ বা আবহাওয়া সম্পর্কে আরও নির্দিষ্ট করে লিখুন।"
+    elif lang == "bn_roman":
+        return "Dukkhito, ami apnar proshno-ti bujhte parini. Onugroho kore matir pH, dhan, sar, sech, rog ba abohawa somporke aro nirdishto kore likhun."
+    else:
+        return "Sorry, I couldn't quite understand your question. Please ask specifically about rice, fertilizer, irrigation, soil pH, crop diseases, or weather."
 
 def disease_model_predict(uploaded):
     model_path="models/disease_model/model.keras"
@@ -255,8 +323,8 @@ def generate_pdf(farmer,land,crop,season,event,trace,amounts,soil_score):
     title=ParagraphStyle("T",parent=styles["Title"],fontSize=18,textColor=colors.HexColor("#14532d"),alignment=TA_CENTER)
     h=ParagraphStyle("H",parent=styles["Heading2"],textColor=colors.HexColor("#15803d"),spaceBefore=12)
     body=styles["BodyText"]; story=[Paragraph("SMART AGRICULTURE EXPERT SYSTEM",title),
-      Paragraph("Agricultural Consultation Report - Bangladesh",ParagraphStyle("S",parent=body,alignment=TA_CENTER)),
-      Spacer(1,14),HRFlowable(width="100%",color=colors.green)]
+                                    Paragraph("Agricultural Consultation Report - Bangladesh",ParagraphStyle("S",parent=body,alignment=TA_CENTER)),
+                                    Spacer(1,14),HRFlowable(width="100%",color=colors.green)]
     def p(x): return Paragraph(escape(str(x)),body)
     rows=[["Parameter","Information"],["Farmer",farmer.name],["District",farmer.district],["Land",f"{farmer.land_size_decimal} decimal"],
           ["Crop",crop.name],["Stage",crop.growth_stage],["Season",season],["Event",event],
@@ -275,83 +343,130 @@ def generate_pdf(farmer,land,crop,season,event,trace,amounts,soil_score):
     story += [Spacer(1,12),p("Disclaimer: Educational rule-based guidance only. Verify fertilizer rates and disease management with current BARC/DAE guidance, soil-test results and a qualified local agricultural officer.")]
     doc.build(story); buff.seek(0); return buff.getvalue()
 
+# ---------------------------- THEME SELECTOR ----------------------------
+with st.sidebar:
+    theme_choice = st.radio("🎨 Theme", ["Dark", "Light"], horizontal=True)
+
+is_dark = (theme_choice == "Dark")
+plotly_template = "plotly_dark" if is_dark else "plotly_white"
+px.defaults.template = plotly_template
+
+if is_dark:
+    T = {
+        "bg": "#061610",          # Deep emerald dark background
+        "panel": "#0b2218",       # Dark green sidebar
+        "card": "#102d20",        # Emerald card surface
+        "border": "#24523b",      # Rich green border
+        "text": "#eaf7ef",        # Crisp mint-white text
+        "muted": "#9ec2ac",       # Soft sage muted text
+        "green": "#22c55e",       # Bright emerald accent
+        "btn_bg": "#153b29",      # Dark green button
+        "btn_hover": "#1c4f36",   # Hover emerald
+        "input_bg": "#0e291d",    # Dark green input
+        "link": "#6ee7a0",
+        "hero_bg": "linear-gradient(115deg,#092b1b,#0f5c39 55%,#168a50)",
+        "hero_border": "#2a704c",
+        "hero_text": "#ffffff",
+        "hero_sub": "#d7f5e5",
+        "header_bg": "rgba(6,22,16,.92)",
+    }
+else:
+    T = {
+        "bg": "#e6f4ea",          # Soft mint/sage green background
+        "panel": "#d7eee0",       # Slightly deeper sage green sidebar
+        "card": "#f0f9f3",        # Fresh light-green card surface
+        "border": "#9fc9ae",      # Clear botanical green border
+        "text": "#0e2a1d",        # Deep forest-green text
+        "muted": "#3a634b",       # Muted moss-green text
+        "green": "#15803d",       # Forest emerald accent
+        "btn_bg": "#c9e8d3",      # Soft green button
+        "btn_hover": "#b0dcbe",   # Deeper green hover
+        "input_bg": "#e2f3e8",    # Light greenish input box
+        "link": "#14532d",
+        "hero_bg": "linear-gradient(115deg,#14532d,#16a34a)",
+        "hero_border": "#15803d",
+        "hero_text": "#ffffff",
+        "hero_sub": "#dcfce7",
+        "header_bg": "rgba(230,244,234,.92)",
+    }
+
 # ---------------------------- PREMIUM UI ----------------------------
-st.markdown("""
+st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root {
-  --agri-bg: #071711;
-  --agri-panel: #0d241a;
-  --agri-card: #102b1f;
-  --agri-border: #244735;
-  --agri-text: #e8f5ec;
-  --agri-muted: #a6c2ae;
-  --agri-green: #22c55e;
-}
-html, body, [class*="css"], [data-testid="stAppViewContainer"] {
+:root {{
+  --agri-bg: {T["bg"]};
+  --agri-panel: {T["panel"]};
+  --agri-card: {T["card"]};
+  --agri-border: {T["border"]};
+  --agri-text: {T["text"]};
+  --agri-muted: {T["muted"]};
+  --agri-green: {T["green"]};
+}}
+html, body, [class*="css"], [data-testid="stAppViewContainer"] {{
   font-family: 'Manrope','Hind Siliguri',sans-serif;
-}
+}}
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
-[data-testid="stMainBlockContainer"] {
+[data-testid="stMainBlockContainer"] {{
   background: var(--agri-bg) !important;
   color: var(--agri-text) !important;
-}
-.block-container {padding-top:1.35rem; padding-bottom:2.5rem; max-width:1500px;}
-[data-testid="stHeader"] {background:rgba(7,23,17,.92) !important;}
-[data-testid="stSidebar"] {
+}}
+.block-container {{padding-top:1.35rem; padding-bottom:2.5rem; max-width:1500px;}}
+[data-testid="stHeader"] {{background:{T["header_bg"]} !important;}}
+[data-testid="stSidebar"] {{
   background:var(--agri-panel) !important;
   border-right:1px solid var(--agri-border) !important;
-}
-[data-testid="stSidebar"] * {color:var(--agri-text);}
-[data-testid="stMetric"] {
+}}
+[data-testid="stSidebar"] * {{color:var(--agri-text);}}
+[data-testid="stMetric"] {{
   background:var(--agri-card) !important;
   border:1px solid var(--agri-border) !important;
   padding:16px 18px; border-radius:16px;
-  box-shadow:0 8px 24px rgba(0,0,0,.16);
-}
-[data-testid="stMetricLabel"], [data-testid="stMetricDelta"] {color:var(--agri-muted) !important;}
-[data-testid="stMetricValue"] {color:#f0fff4 !important;}
-[data-testid="stVerticalBlockBorderWrapper"] {
+  box-shadow:0 4px 16px rgba(0,0,0,{"0.16" if is_dark else "0.06"});
+}}
+[data-testid="stMetricLabel"], [data-testid="stMetricDelta"] {{color:var(--agri-muted) !important;}}
+[data-testid="stMetricValue"] {{color:var(--agri-text) !important;}}
+[data-testid="stVerticalBlockBorderWrapper"] {{
   background:var(--agri-card) !important;
   border:1px solid var(--agri-border) !important;
   border-radius:16px;
-}
+}}
 .stTextInput input, .stNumberInput input, .stTextArea textarea,
-.stSelectbox [data-baseweb="select"], .stMultiSelect [data-baseweb="select"] {
-  background:#102b1f !important; color:var(--agri-text) !important;
+.stSelectbox [data-baseweb="select"], .stMultiSelect [data-baseweb="select"] {{
+  background:{T["input_bg"]} !important; color:var(--agri-text) !important;
   border-color:var(--agri-border) !important; border-radius:10px !important;
-}
-[data-baseweb="popover"], [data-baseweb="menu"] {background:#102b1f !important;}
-[data-baseweb="menu"] * {color:var(--agri-text) !important;}
-.stSlider [data-baseweb="slider"] {color:var(--agri-green);}
-.stRadio label, .stCheckbox label, .stToggle label {color:var(--agri-text) !important;}
-.stTabs [data-baseweb="tab-list"] {gap:8px;}
-.stTabs [data-baseweb="tab"] {background:#102b1f; border-radius:9px 9px 0 0;}
-.stDataFrame, [data-testid="stTable"] {background:var(--agri-card);}
-[data-testid="stAlert"] {border-radius:12px;}
-.stCaption, [data-testid="stCaptionContainer"] {color:var(--agri-muted) !important;}
-h1,h2,h3,h4 {color:#e8f5ec !important;}
-p,li,label {color:var(--agri-text);}
-a {color:#6ee7a0 !important;}
-div.stButton>button {
+}}
+[data-baseweb="popover"], [data-baseweb="menu"] {{background:{T["input_bg"]} !important;}}
+[data-baseweb="menu"] * {{color:var(--agri-text) !important;}}
+.stSlider [data-baseweb="slider"] {{color:var(--agri-green);}}
+.stRadio label, .stCheckbox label, .stToggle label {{color:var(--agri-text) !important;}}
+.stTabs [data-baseweb="tab-list"] {{gap:8px;}}
+.stTabs [data-baseweb="tab"] {{background:var(--agri-card); border-radius:9px 9px 0 0; color:var(--agri-text);}}
+.stDataFrame, [data-testid="stTable"] {{background:var(--agri-card); color:var(--agri-text);}}
+[data-testid="stAlert"] {{border-radius:12px;}}
+.stCaption, [data-testid="stCaptionContainer"] {{color:var(--agri-muted) !important;}}
+h1,h2,h3,h4 {{color:var(--agri-text) !important;}}
+p,li,label {{color:var(--agri-text);}}
+a {{color:{T["link"]} !important;}}
+div.stButton>button {{
   border-radius:11px; border:1px solid var(--agri-border);
-  background:#173a29; color:#e8f5ec; font-weight:650;
+  background:{T["btn_bg"]}; color:var(--agri-text); font-weight:650;
   transition:all .18s ease;
-}
-div.stButton>button:hover {border-color:#22c55e; color:#fff; background:#1b4a32;}
-div.stButton>button[kind="primary"] {
+}}
+div.stButton>button:hover {{border-color:var(--agri-green); background:{T["btn_hover"]};}}
+div.stButton>button[kind="primary"] {{
   background:linear-gradient(90deg,#15803d,#22c55e) !important;
-  border:0 !important; color:#04140b !important; font-weight:800;
-}
-.hero {
-  background:linear-gradient(115deg,#0b2b1d,#105b39 55%,#16834d);
-  padding:30px 34px; border:1px solid #276344; border-radius:22px;
-  color:white; box-shadow:0 14px 38px rgba(0,0,0,.25); margin-bottom:24px;
-}
-.hero h1 {color:#fff !important; font-size:2.05rem; font-weight:800; margin:0;}
-.hero p {color:#d7f5e5; margin:8px 0 0;}
-.eyebrow {color:#b9edce; font-size:.75rem; letter-spacing:2px; font-weight:700;}
-hr {border-color:var(--agri-border) !important;}
+  border:0 !important; color:#ffffff !important; font-weight:800;
+}}
+.hero {{
+  background:{T["hero_bg"]};
+  padding:30px 34px; border:1px solid {T["hero_border"]}; border-radius:22px;
+  color:{T["hero_text"]}; box-shadow:0 10px 28px rgba(0,0,0,{"0.25" if is_dark else "0.10"}); margin-bottom:24px;
+}}
+.hero h1 {{color:{T["hero_text"]} !important; font-size:2.05rem; font-weight:800; margin:0;}}
+.hero p {{color:{T["hero_sub"]}; margin:8px 0 0;}}
+.eyebrow {{color:#dcfce7; font-size:.75rem; letter-spacing:2px; font-weight:700;}}
+hr {{border-color:var(--agri-border) !important;}}
 </style>
 <div class="hero">
  <div class="eyebrow">BANGLADESH • DATA-DRIVEN FARMING</div>
@@ -474,7 +589,28 @@ elif page=="Soil Health":
     st.metric("Indicative soil health score",f"{soil_score}/100",soil_status)
     g1,g2=st.columns(2)
     with g1:
-        st.plotly_chart(go.Figure(go.Indicator(mode="gauge+number",value=soil_score,title={"text":"Soil health index"},gauge={"axis":{"range":[0,100],"tickcolor":"#e8f5ec"},"bar":{"color":"#22c55e"},"bgcolor":"#102b1f","bordercolor":"#244735","steps":[{"range":[0,50],"color":"#382323"},{"range":[50,75],"color":"#40351c"},{"range":[75,100],"color":"#17442c"}] })),use_container_width=True)
+        gauge_fig = go.Figure(go.Indicator(
+            mode="gauge+number",
+            value=soil_score,
+            title={"text": "Soil health index"},
+            gauge={
+                "axis": {"range": [0, 100], "tickcolor": T["text"]},
+                "bar": {"color": T["green"]},
+                "bgcolor": T["card"],
+                "bordercolor": T["border"],
+                "steps": [
+                    {"range": [0, 50], "color": "#382323" if is_dark else "#fee2e2"},
+                    {"range": [50, 75], "color": "#40351c" if is_dark else "#fef3c7"},
+                    {"range": [75, 100], "color": "#17442c" if is_dark else "#dcfce7"},
+                ],
+            },
+        ))
+        gauge_fig.update_layout(
+            template=plotly_template,
+            paper_bgcolor=T["bg"],
+            font_color=T["text"],
+        )
+        st.plotly_chart(gauge_fig, use_container_width=True)
     with g2:
         st.markdown("#### Field interpretation")
         st.write(f"pH: **{ph_class(ph)}** ({ph})")
@@ -574,7 +710,17 @@ elif page=="Rule Explorer":
         for i,node in enumerate(nodes):
             fig.add_trace(go.Scatter(x=[i],y=[0],mode="markers+text",text=[node],textposition="top center",marker={"size":34},showlegend=False))
             if i<len(nodes)-1: fig.add_annotation(x=i+.5,y=0,ax=i,ay=0,axref="x",ayref="y",text="→",showarrow=False,font={"size":24})
-        fig.update_layout(template="plotly_dark",paper_bgcolor="#071711",plot_bgcolor="#102b1f",font_color="#e8f5ec",title="Rule execution sequence",xaxis={"visible":False},yaxis={"visible":False},height=220,margin={"l":10,"r":10,"t":50,"b":10})
+        fig.update_layout(
+            template=plotly_template,
+            paper_bgcolor=T["bg"],
+            plot_bgcolor=T["card"],
+            font_color=T["text"],
+            title="Rule execution sequence",
+            xaxis={"visible": False},
+            yaxis={"visible": False},
+            height=220,
+            margin={"l": 10, "r": 10, "t": 50, "b": 10},
+        )
         st.plotly_chart(fig,use_container_width=True)
         for i,(rule,matched) in enumerate(trace,1):
             with st.expander(f"{i}. {rule.id} · {rule.kind} · priority {rule.priority}"):
@@ -585,13 +731,16 @@ elif page=="Rule Explorer":
 
 # ---------------------------- BANGLA ASSISTANT ----------------------------
 elif page=="Bangla Assistant":
-    st.subheader("💬 বাংলা কৃষি সহায়ক")
-    st.caption("এটি knowledge-base ভিত্তিক সহায়ক; এটি unrestricted generative AI নয়।")
-    question=st.text_area("আপনার কৃষি বিষয়ক প্রশ্ন লিখুন",placeholder="যেমন: ধানের জমিতে কখন সেচ দেব?")
-    if st.button("উত্তর দেখুন",type="primary"):
-        answer=bangla_answer(question)
-        st.markdown(f"**উত্তর:** {answer}")
-    st.info("রোগ, কীটনাশক বা সার প্রয়োগের চূড়ান্ত সিদ্ধান্তের আগে উপজেলা কৃষি অফিস/কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।")
+    st.subheader("💬 Multilingual Agriculture Assistant (বাংলা / English / Romanized)")
+    st.caption("Ask in Bangla, English, or Romanized Bangla. (Knowledge-base assistant)")
+    question = st.text_area(
+        "আপনার কৃষি বিষয়ক প্রশ্ন লিখুন / Write your question",
+        placeholder="e.g., ধানের জমিতে কখন সেচ দেব? | When should I apply Urea? | Dhaner jomite kokhon sech debo?"
+    )
+    if st.button("Get Answer / উত্তর দেখুন", type="primary"):
+        answer = bangla_answer(question)
+        st.markdown(f"**Answer / উত্তর:** {answer}")
+    st.info("For final decisions on diseases, pesticides, or fertilizer doses, consult your local Upazila Agriculture Office / DAE officer.")
 
 # ---------------------------- BANGLADESH MAP ----------------------------
 elif page == "Bangladesh Map":
@@ -621,10 +770,10 @@ elif page == "Bangladesh Map":
     )
 
     fig.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="#071711",
-        plot_bgcolor="#071711",
-        font_color="#e8f5ec",
+        template=plotly_template,
+        paper_bgcolor=T["bg"],
+        plot_bgcolor=T["bg"],
+        font_color=T["text"],
         height=650,
         margin={"l": 0, "r": 0, "t": 45, "b": 0},
     )
@@ -648,7 +797,7 @@ elif page=="Knowledge Base":
     st.code(ontology_tree(KnowledgeEntity))
     st.markdown("#### Crop and fertilizer relationships")
     st.dataframe(pd.DataFrame([{"Crop":n,"Season":k.season,"Suitable soil":", ".join(s.name for s in k.grows_in),
-        "Fertilizer requirement (kg/decimal)":", ".join(f"{f.name}: {q}" for f,q in k.requires.items())} for n,k in CROPS.items()]),hide_index=True,use_container_width=True)
+                                "Fertilizer requirement (kg/decimal)":", ".join(f"{f.name}: {q}" for f,q in k.requires.items())} for n,k in CROPS.items()]),hide_index=True,use_container_width=True)
     st.markdown("#### Disease knowledge base")
     st.dataframe(pd.DataFrame([{"ID":d[0],"Crops":", ".join(d[1]),"Condition":d[2],"Symptoms":"; ".join(d[3]),"Advice":d[4]} for d in DISEASES]),hide_index=True,use_container_width=True)
     st.metric("Total rules",len(RULES))
