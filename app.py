@@ -23,7 +23,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 from xml.sax.saxutils import escape
 
-st.set_page_config(page_title="AgriNova | Smart Agriculture", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="Agricalture Ai Assistant | Smart Agriculture", page_icon="🌿", layout="wide")
 BIGHA = 33
 
 # ---------------------------- ONTOLOGY ----------------------------
